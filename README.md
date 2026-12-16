@@ -243,7 +243,7 @@ Table users {
 
 Table user_settings {
   id int [pk, increment]
-  user_id int [unique, not null, ref: - users.id]
+  user_id int [unique, not null, ref: ?- users.id]
   email_alerts boolean [default: true]
   sms_alerts boolean [default: true]
   weekly_digest boolean [default: false]
@@ -262,7 +262,7 @@ Table agencies {
 
 Table categories {
   id int [pk, increment]
-  agency_id int [not null, ref: > agencies.id]
+  agency_id int [not null, ref: ?> agencies.id]
   name varchar(120) [unique, not null]
   citizen_label varchar(150) [not null]
   citizen_hint text
@@ -274,8 +274,8 @@ Table categories {
 
 Table officers {
   id int [pk, increment]
-  user_id int [unique, ref: - users.id]
-  agency_id int [not null, ref: > agencies.id]
+  user_id int [unique, ref: ?-? users.id]
+  agency_id int [not null, ref: ?> agencies.id]
   name varchar(120) [not null]
   email varchar(150) [unique, not null]
   phone varchar(20) [unique, not null]
@@ -287,10 +287,10 @@ Table officers {
 Table reports {
   id int [pk, increment]
   tracking_code varchar(30) [unique, not null]
-  user_id int [not null, ref: > users.id]
-  category_id int [not null, ref: > categories.id]
-  agency_id int [not null, ref: > agencies.id]
-  officer_id int [ref: > officers.id]
+  user_id int [not null, ref: ?> users.id]
+  category_id int [not null, ref: ?> categories.id]
+  agency_id int [not null, ref: ?> agencies.id]
+  officer_id int [ref: ?>? officers.id]
   title varchar(150) [not null]
   detail text [not null]
   location text [not null]
@@ -310,8 +310,8 @@ Table reports {
 
 Table report_audit_logs {
   id int [pk, increment]
-  report_id int [not null, ref: > reports.id]
-  actor_id int [not null, ref: > users.id]
+  report_id int [not null, ref: ?> reports.id]
+  actor_id int [not null, ref: ?> users.id]
   actor_name varchar(120) [not null]
   action_title varchar(180) [not null]
   status_label report_status [not null]
@@ -321,8 +321,8 @@ Table report_audit_logs {
 
 Table report_comments {
   id int [pk, increment]
-  report_id int [not null, ref: > reports.id]
-  user_id int [not null, ref: > users.id]
+  report_id int [not null, ref: ?> reports.id]
+  user_id int [not null, ref: ?> users.id]
   is_internal boolean [not null, default: false]
   message text [not null]
   created_at timestamp [default: `now()`]
@@ -330,7 +330,7 @@ Table report_comments {
 
 Table report_evidences {
   id int [pk, increment]
-  report_id int [not null, ref: > reports.id]
+  report_id int [not null, ref: ?> reports.id]
   type evidence_type [not null]
   name varchar(150) [not null]
   image text
@@ -341,8 +341,8 @@ Table report_evidences {
 }
 
 Table report_upvotes {
-  user_id int [not null, ref: > users.id]
-  report_id int [not null, ref: > reports.id]
+  user_id int [not null, ref: ?> users.id]
+  report_id int [not null, ref: ?> reports.id]
   created_at timestamp [default: `now()`]
 
   indexes {
@@ -352,8 +352,8 @@ Table report_upvotes {
 
 Table notifications {
   id int [pk, increment]
-  user_id int [not null, ref: > users.id]
-  report_id int [not null, ref: > reports.id]
+  user_id int [not null, ref: ?> users.id]
+  report_id int [not null, ref: ?> reports.id]
   title varchar(180) [not null]
   type notification_type [not null, default: 'Status Change']
   status report_status
