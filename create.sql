@@ -1,3 +1,11 @@
+CREATE TYPE user_role AS ENUM ('citizen', 'officer', 'admin');
+CREATE TYPE active_status AS ENUM ('Active', 'Inactive');
+CREATE TYPE report_status AS ENUM ('Submitted', 'Received', 'In review', 'Assigned', 'Awaiting your info', 'Resolved', 'Closed');
+CREATE TYPE report_priority AS ENUM ('Standard', 'High', 'Urgent');
+CREATE TYPE escalation_status AS ENUM ('Awaiting evidence review', 'Verified & routed', 'Rejected');
+CREATE TYPE evidence_type AS ENUM ('photo', 'audio', 'video');
+CREATE TYPE notification_type AS ENUM ('Status Change', 'Reply');
+
 CREATE TABLE users (
     id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     name VARCHAR(120) NOT NULL,
@@ -5,7 +13,7 @@ CREATE TABLE users (
     phone VARCHAR(20) UNIQUE NOT NULL,
     nik VARCHAR(16) UNIQUE NOT NULL,
     password VARCHAR(255) NOT NULL,
-    role VARCHAR(20) NOT NULL DEFAULT 'citizen',
+    role user_role NOT NULL DEFAULT 'citizen',
     photo TEXT,
     created_at TIMESTAMP DEFAULT NOW()
 );
@@ -26,7 +34,7 @@ CREATE TABLE agencies (
     jurisdiction TEXT,
     address TEXT,
     avg_response NUMERIC(4, 1) DEFAULT 0,
-    status VARCHAR(20) DEFAULT 'Active'
+    status active_status NOT NULL DEFAULT 'Active'
 );
 
 CREATE TABLE categories (
@@ -38,7 +46,7 @@ CREATE TABLE categories (
     icon VARCHAR(40) DEFAULT 'General',
     sla INT NOT NULL DEFAULT 48,
     escalation_warning INT NOT NULL DEFAULT 12,
-    status VARCHAR(20) DEFAULT 'ACTIVE'
+    status active_status NOT NULL DEFAULT 'Active'
 );
 
 CREATE TABLE officers (
@@ -50,7 +58,7 @@ CREATE TABLE officers (
     phone VARCHAR(20) UNIQUE NOT NULL,
     badge VARCHAR(40) UNIQUE NOT NULL,
     division VARCHAR(120) DEFAULT 'Field Officer',
-    status VARCHAR(20) DEFAULT 'Active'
+    status active_status NOT NULL DEFAULT 'Active'
 );
 
 CREATE TABLE reports (
@@ -68,11 +76,11 @@ CREATE TABLE reports (
     reporter_name VARCHAR(120) NOT NULL,
     email_alert BOOLEAN DEFAULT TRUE,
     sms_alert BOOLEAN DEFAULT FALSE,
-    status VARCHAR(30) NOT NULL DEFAULT 'Submitted',
-    priority VARCHAR(20) NOT NULL DEFAULT 'Standard',
+    status report_status NOT NULL DEFAULT 'Submitted',
+    priority report_priority NOT NULL DEFAULT 'Standard',
     sla INT NOT NULL DEFAULT 48,
     audit_note TEXT,
-    escalation_status VARCHAR(40) DEFAULT 'Awaiting evidence review',
+    escalation_status escalation_status DEFAULT 'Awaiting evidence review',
     created_at TIMESTAMP DEFAULT NOW(),
     updated_at TIMESTAMP DEFAULT NOW()
 );
@@ -83,7 +91,7 @@ CREATE TABLE report_audit_logs (
     actor_id INT NOT NULL REFERENCES users(id),
     actor_name VARCHAR(120) NOT NULL,
     action_title VARCHAR(180) NOT NULL,
-    status_label VARCHAR(30) NOT NULL,
+    status_label report_status NOT NULL,
     note TEXT,
     created_at TIMESTAMP DEFAULT NOW()
 );
@@ -100,7 +108,7 @@ CREATE TABLE report_comments (
 CREATE TABLE report_evidences (
     id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     report_id INT NOT NULL REFERENCES reports(id),
-    type VARCHAR(20) NOT NULL,
+    type evidence_type NOT NULL,
     name VARCHAR(150) NOT NULL,
     image TEXT,
     mimetype VARCHAR(50),
@@ -121,8 +129,8 @@ CREATE TABLE notifications (
     user_id INT NOT NULL REFERENCES users(id),
     report_id INT NOT NULL REFERENCES reports(id),
     title VARCHAR(180) NOT NULL,
-    type VARCHAR(40) NOT NULL DEFAULT 'Status Change',
-    status VARCHAR(30),
+    type notification_type NOT NULL DEFAULT 'Status Change',
+    status report_status,
     body TEXT NOT NULL,
     read BOOLEAN NOT NULL DEFAULT FALSE,
     created_at TIMESTAMP DEFAULT NOW()

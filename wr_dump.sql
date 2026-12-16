@@ -16,18 +16,17 @@ INSERT INTO agencies (name, phone, email, jurisdiction, address, avg_response, s
 ('Dinas Cipta Karya, Tata Ruang & Pertanahan (Citata)', '+62 (21) 382-2081', 'pengaduan@citata.jakarta.go.id', 'IMB/PBG, pelanggaran bangunan, bangunan liar', 'Jl. Medan Merdeka Selatan No. 8-9, Gambir, Jakarta Pusat 10110', 2.6, 'Active');
 
 INSERT INTO categories (agency_id, name, citizen_label, citizen_hint, icon, sla, escalation_warning, status) VALUES
-(1, 'Roads & Transit', 'Pothole / Sidewalk (Trotoar)', 'Potholes, broken sidewalk slabs, damaged drainage grates', 'Warning', 48, 12, 'ACTIVE'),
-(2, 'Water & Sewage', 'Water Burst / Pipa Bocor', 'Leaking mains, water pressure loss, sewage backflow', 'Warning', 24, 6, 'ACTIVE'),
-(3, 'Street Lighting', 'Dark Street / PJU Padam', 'Street lamp outages, flickering lights, broken poles', 'General', 72, 18, 'ACTIVE'),
-(4, 'Sanitation & Waste', 'Trash Pile / Sampah Liar', 'Illegal dumping, overflowing bins, blocked drainage', 'General', 36, 9, 'ACTIVE'),
-(5, 'Public Parks & Trees', 'Hazardous Tree / Rawan Tumbang', 'Leaning trees, fallen branches, damaged park fixtures', 'Warning', 48, 12, 'ACTIVE'),
-(6, 'Noise & Disturbance', 'Late-night Noise / Ketertiban', 'Construction past 22:00, loud events, street disturbances', 'General', 48, 12, 'ACTIVE'),
-(7, 'Building & Zoning', 'Unsafe Construction / Bangunan', 'Permit violations, dangerous scaffolding, illegal extensions', 'General', 72, 18, 'ACTIVE');
+(1, 'Roads & Transit', 'Pothole / Sidewalk (Trotoar)', 'Potholes, broken sidewalk slabs, damaged drainage grates', 'Warning', 48, 12, 'Active'),
+(2, 'Water & Sewage', 'Water Burst / Pipa Bocor', 'Leaking mains, water pressure loss, sewage backflow', 'Warning', 24, 6, 'Active'),
+(3, 'Street Lighting', 'Dark Street / PJU Padam', 'Street lamp outages, flickering lights, broken poles', 'General', 72, 18, 'Active'),
+(4, 'Sanitation & Waste', 'Trash Pile / Sampah Liar', 'Illegal dumping, overflowing bins, blocked drainage', 'General', 36, 9, 'Active'),
+(5, 'Public Parks & Trees', 'Hazardous Tree / Rawan Tumbang', 'Leaning trees, fallen branches, damaged park fixtures', 'Warning', 48, 12, 'Active'),
+(6, 'Noise & Disturbance', 'Late-night Noise / Ketertiban', 'Construction past 22:00, loud events, street disturbances', 'General', 48, 12, 'Active'),
+(7, 'Building & Zoning', 'Unsafe Construction / Bangunan', 'Permit violations, dangerous scaffolding, illegal extensions', 'General', 72, 18, 'Active');
 
 INSERT INTO officers (agency_id, name, email, phone, badge, division, status) VALUES
 (2, 'Hendra Kurniawan', 'hendra.k@pamjaya.co.id', '+62 81-8820-100', 'PAM-JKT-03', 'Field Officer', 'Active'),
 (1, 'Raka Wijaya', 'raka.wijaya@binamarga.jakarta.go.id', '+62 811-3401-992', 'DBM-JKT-104', 'Field Officer', 'Active');
-
 
 INSERT INTO reports (tracking_code, user_id, category_id, agency_id, title, detail, location, district, is_anonymous, reporter_name, email_alert, sms_alert, status, priority, sla, escalation_status) VALUES
 ('CMP-2026-0001', 2, 1, 1, 'Jalan berlubang di dekat simpang Dago', 'Lubang cukup dalam di lajur kiri membahayakan pengendara motor.', 'Jl. Ir. H. Juanda No. 88', 'Coblong, Kota Bandung', FALSE, 'Budi Santoso', TRUE, FALSE, 'Submitted', 'Standard', 48, 'Awaiting evidence review'),
