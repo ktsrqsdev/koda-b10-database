@@ -1,5 +1,5 @@
 INSERT INTO users (name, email, phone, nik, password, role) VALUES
-('Siti Rahma', 'admin@kodacademy.id', '+6281222333440', '3171015001880001', 'Admin123', 'admin'),
+('Siti Rahma', 'admin@kodacademy.id', '+6281222333440', '', 'Admin123', 'admin'),
 ('Budi Santoso', 'budi@wargareport.id', '081234567890', '3273011205950001', 'Budi12345', 'citizen');
 
 INSERT INTO user_settings (user_id, email_alerts, sms_alerts, weekly_digest) VALUES

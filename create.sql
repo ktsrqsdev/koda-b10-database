@@ -11,7 +11,7 @@ CREATE TABLE users (
     name VARCHAR(120) NOT NULL,
     email VARCHAR(150) UNIQUE NOT NULL,
     phone VARCHAR(20) UNIQUE NOT NULL,
-    nik VARCHAR(16) UNIQUE NOT NULL,
+    nik VARCHAR(16) UNIQUE,
     password VARCHAR(255) NOT NULL,
     role user_role NOT NULL DEFAULT 'citizen',
     photo TEXT,

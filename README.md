@@ -234,7 +234,7 @@ Table users {
   name varchar(120) [not null]
   email varchar(150) [unique, not null]
   phone varchar(20) [unique, not null]
-  nik varchar(16) [unique, not null]
+  nik varchar(16) [unique]
   password varchar(255) [not null]
   role user_role [not null, default: 'citizen']
   photo text
